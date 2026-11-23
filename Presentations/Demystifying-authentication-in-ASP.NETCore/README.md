@@ -3,6 +3,13 @@
 Thanks for attending the talk! The slides are here, together with links if you want to learn more.
 
 - Slides: [Demystifying-authentication-in-ASP.NETCore.pdf](Demystifying-authentication-in-ASP.NETCore.pdf)
+- Code: [Starter Application](Starter%20Application/)
+
+## The Starter Application
+
+This is the same ASP.NET Core MVC application (.NET 10) that I start from in the talk. It has no authentication yet. During the live coding we add the authentication middleware, the cookie handler, schemes, sign-in and sign-out, one step at a time, and you can follow the same steps yourself.
+
+To run it, open `Auth - demo application.sln` in Visual Studio, or run `dotnet run` in the `Auth - demo application` folder. It starts on https://localhost:5001.
 
 ## About the Talk
 

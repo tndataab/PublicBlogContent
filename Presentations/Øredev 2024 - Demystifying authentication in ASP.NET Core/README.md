@@ -1,10 +1,10 @@
 # Øredev - Demystifying authentication in ASP.NET Core
 This folder contains the presentation and the demo code from my talk at the <a href="https://oredev.org" target="_blank">Øredev</a> 2024 conference in Malmö, Sweden.
 
-In this talk, we'll explain how authentication works in ASP.NET Core 8, which can be 
+In this talk, we'll explain how authentication works in ASP.NET Core 10, which can be 
 complicated and have many different parts. We'll cover the main ideas, such as schemes, 
 handlers, ClaimsPrincipal, claims, challenges, session cookies, and more. It will be a 
-practical, in-depth look at how authentication actually works in ASP.NET Core 8. 
+practical, in-depth look at how authentication actually works in ASP.NET Core 10. 
 
 ### Starter application
 The [Starter Application](Starter%20Application/) folder has the ASP.NET Core MVC application (.NET 10) that I start from in the talk. It has no authentication yet. During the live coding we add the authentication middleware, the cookie handler, schemes, sign-in and sign-out, one step at a time, and you can follow the same steps yourself.

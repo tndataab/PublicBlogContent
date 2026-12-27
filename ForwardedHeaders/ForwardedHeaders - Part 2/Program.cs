@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Extensions.Options;
+using System.Net;
 using System.Text.Json;
 
 // Code for the Forwarded Headers blog post on https://nestenius.se
@@ -16,6 +17,13 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Use the settings in appsettings.json
 builder.Services.Configure<ForwardedHeadersOptions>(builder.Configuration.GetSection("ForwardedHeaders"));
+
+// KnownProxies and KnownIPNetworks can't be set in appsettings.json, so we set them here
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.KnownProxies.Add(IPAddress.Parse("::1"));
+    options.KnownIPNetworks.Add(System.Net.IPNetwork.Parse("127.0.0.0/8"));
+});
 
 
 //For manual configuration

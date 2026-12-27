@@ -12,9 +12,9 @@ namespace BFFDemo_1_StartProject.Controllers
     public class ApiController : ControllerBase
     {
         private readonly HttpClient _httpClient;
-        private readonly IUserTokenManagementService _tokenManagement;
+        private readonly IUserTokenManager _tokenManagement;
 
-        public ApiController(HttpClient httpClient, IUserTokenManagementService tokenManagement)
+        public ApiController(HttpClient httpClient, IUserTokenManager tokenManagement)
         {
             _httpClient = httpClient;
             _tokenManagement = tokenManagement;
@@ -40,13 +40,12 @@ namespace BFFDemo_1_StartProject.Controllers
                 // Get access token using Duende Access Token Management
                 // (handles automatic refresh)
                 var tokenResult = await _tokenManagement.GetAccessTokenAsync(User);
-                if (tokenResult.IsError)
-
+                if (!tokenResult.WasSuccessful(out var userToken, out var failure))
                 {
                     return StatusCode((int)HttpStatusCode.Unauthorized, new
                     {
                         error = "Failed to get access token",
-                        details = $"Token error: {tokenResult.Error}",
+                        details = $"Token error: {failure.Error}",
                         statusCode = 401,
                         tokenManagementUsed = true
                     });
@@ -57,7 +56,7 @@ namespace BFFDemo_1_StartProject.Controllers
                 var url = "https://www.secure.nu/tokenapi/gettime";
                 var request = new HttpRequestMessage(HttpMethod.Get, url);
 
-                var authHeader = new AuthenticationHeaderValue("Bearer", tokenResult.AccessToken);
+                var authHeader = new AuthenticationHeaderValue("Bearer", userToken.AccessToken.ToString());
                 request.Headers.Authorization = authHeader;
 
                 // Send request with token

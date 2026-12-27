@@ -78,7 +78,7 @@ namespace BFFDemo_1_StartProject.Controllers
                 // Add custom items
                 foreach (var item in authResult.Properties.Items)
                 {
-                    authProperties[item.Key] = item.Value;
+                    authProperties[item.Key] = item.Value ?? "[null]";
                 }
             }
 

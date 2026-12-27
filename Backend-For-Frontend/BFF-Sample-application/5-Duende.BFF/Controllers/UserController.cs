@@ -8,7 +8,7 @@ namespace BFFDemo_1_StartProject.Controllers
         [HttpGet]
         public async Task<IActionResult> GetIdentity()
         {
-            if (!User.Identity.IsAuthenticated)
+            if (User.Identity?.IsAuthenticated != true)
             {
                 return Json(new
                 {
@@ -52,7 +52,7 @@ namespace BFFDemo_1_StartProject.Controllers
                 // Add custom items
                 foreach (var item in authResult.Properties.Items)
                 {
-                    authProperties[item.Key] = item.Value;
+                    authProperties[item.Key] = item.Value ?? "[null]";
                 }
             }
 

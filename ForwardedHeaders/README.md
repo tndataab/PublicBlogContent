@@ -9,6 +9,8 @@ The two projects each return the details of the incoming request as JSON, so you
 
 Each project has a `TestRequest.http` file for sending test requests.
 
+The projects target .NET 10. `KnownIPNetworks` was added in .NET 10, so on .NET 8 and 9, use `KnownNetworks` instead.
+
 ## Blog posts
 
 * [Exploring the Forwarded Headers Middleware in ASP.NET Core](https://nestenius.se/net/exploring-the-forwarded-headers-middleware-in-asp-net-core/), what the middleware does behind a proxy and how the X-Forwarded headers restore the client IP, scheme and host.

@@ -26,14 +26,18 @@ Get a deeper walkthrough of the Coding Agent Explorer and the ideas from the tal
 The Coding Agent Explorer is a hands-on .NET project that lets you explore how a coding agent works from the inside. Clone it, run it, and break it apart:
 [github.com/tndata/CodingAgentExplorer](https://github.com/tndata/CodingAgentExplorer)
 
-**3. Connect with me on LinkedIn**
+**3. Take the new one-day course**
+
+In [Agentic Development with Claude Code](https://tn-data.se/courses/agentic-development-with-claude-code/) you build an app together with Claude Code and see what the agent does behind the scenes. It is a hands-on course for teams, available from January 2027, in a classroom or remotely, taught in English or Swedish.
+
+**4. Connect with me on LinkedIn**
 
 I post regularly about .NET, Azure, web security and AI. Feel free to connect:
 [linkedin.com/in/torenestenius](https://www.linkedin.com/in/torenestenius/)
 
-**4. Interested in a talk or training at your company?**
+**5. Interested in a talk or training at your company?**
 
-I give talks on .NET, Azure, authentication and AI, and I run workshops and training on .NET, Azure and authentication. If you want to bring this (or another topic) to your team or event, feel free to [get in touch](https://tn-data.se/contact/)!
+I give talks on .NET, Azure, authentication and AI, and I run workshops and training on the same topics. If you want to bring this (or another topic) to your team or event, feel free to [get in touch](https://tn-data.se/contact/)!
 
 ## About the Author
 

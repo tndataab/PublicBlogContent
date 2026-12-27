@@ -45,7 +45,7 @@ namespace BFFDemo_1_StartProject.Controllers
                 {
                     { "IpAddress", "192.168.0.3" },
                     { "ComputerName", "MyComputer" },
-                    { "ApiKey", "Summer2025!!" }
+                    { "ApiKey", "Summer2026!!" }
                 }
             };
 

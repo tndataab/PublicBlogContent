@@ -64,7 +64,7 @@ public class MySmartAgent
     {
         var response = await client.Messages.Create(new MessageCreateParams
         {
-            Model = "claude-sonnet-4-5",
+            Model = "claude-sonnet-5-5",
             MaxTokens = 4096,
             System = new MessageCreateParamsSystem(SystemPrompt),
             Messages = context,

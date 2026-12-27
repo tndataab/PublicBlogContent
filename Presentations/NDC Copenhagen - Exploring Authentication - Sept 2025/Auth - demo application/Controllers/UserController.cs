@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using System.Text.RegularExpressions;
@@ -45,7 +44,7 @@ public class UserController : Controller
     {
         { "IpAddress", "192.168.0.3" },
         { "ComputerName", "MyComputer" },
-        { "ApiKey", "Summer2025!!" }
+        { "ApiKey", "Summer2026!!" }
     }
         };
 

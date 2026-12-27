@@ -78,7 +78,7 @@ public class AzureKeyVaultKeyRingRepository : IXmlRepository
 
             XDocument doc = XDocument.Parse(decoded);
 
-            var keyring = doc.Root.Elements().ToList();
+            var keyring = doc?.Root?.Elements().ToList() ?? new List<XElement>();
 
             logger.LogInformation("Loaded {keycount} Keys from Azure Key Vault", keyring.Count);
             logger.LogInformation("Key Ring size in Key Vault is {size}", encoded.Length);

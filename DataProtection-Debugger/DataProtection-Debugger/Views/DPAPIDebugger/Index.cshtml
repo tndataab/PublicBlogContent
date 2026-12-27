@@ -47,7 +47,7 @@
     <h4>All keys</h4>
     This shows the raw unprotected keys, as returned from the XmlKeyManager.
     <table class="table">
-        @foreach (var key in (List<IKey>)ViewData["AllKeys"])
+        @foreach (var key in ViewData["AllKeys"] as IEnumerable<IKey> ?? [])
         {
             var descriptor = key.Descriptor;
             var xml = descriptor.ExportToXml();

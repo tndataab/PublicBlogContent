@@ -1,6 +1,6 @@
 ## Backend-For-Frontend (BFF) in ASP.NET Core
 
-This folder contains the demo code for my blog series on the Backend-For-Frontend (BFF) pattern in ASP.NET Core 9. Keeping OpenID Connect tokens in the browser puts single-page applications at risk. A BFF keeps the tokens on the server and gives the browser a secure session cookie instead.
+This folder contains the demo code for my blog series on the Backend-For-Frontend (BFF) pattern in ASP.NET Core 10. Keeping OpenID Connect tokens in the browser puts single-page applications at risk. A BFF keeps the tokens away from JavaScript and gives the browser a secure session cookie instead. In this sample, the tokens are stored encrypted inside that cookie.
 
 The sample application is built up in steps: the start code, adding OpenID Connect, automatic token renewal, CORS protection, and finally replacing the custom code with the Duende BFF library. Each step is a separate project in the `BFF-Sample-application` folder.
 

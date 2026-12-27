@@ -49,8 +49,8 @@ app.MapGet("{**route}", async (HttpContext context,
         {
             ForwardedHeaders = GetEnabledFlags(forwardedOptions.Value.ForwardedHeaders),
             AllowedHosts = forwardedOptions.Value.AllowedHosts.ToList(),
-            KnownNetworks = forwardedOptions.Value.KnownNetworks
-                            .Select(n => n.Prefix + "/" + n.PrefixLength)
+            KnownNetworks = forwardedOptions.Value.KnownIPNetworks
+                            .Select(n => n.ToString())
                             .ToList(),
             KnownProxies = forwardedOptions.Value.KnownProxies
                             .Select(p => p.ToString()).ToList(),

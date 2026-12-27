@@ -16,8 +16,8 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
                                ForwardedHeaders.XForwardedHost |
                                ForwardedHeaders.XForwardedProto;
 
-    options.KnownNetworks.Clear();
-    options.KnownNetworks.Add(new Microsoft.AspNetCore.HttpOverrides.IPNetwork(IPAddress.Parse("10.0.0.0"), 24));
+    options.KnownIPNetworks.Clear();
+    options.KnownIPNetworks.Add(System.Net.IPNetwork.Parse("10.0.0.0/24"));
 
     //options.KnownProxies.Clear();
     //options.KnownProxies.Add(IPAddress.Parse("10.0.0.2"));
@@ -56,8 +56,8 @@ app.MapGet("{**route}", async (HttpContext context,
         {
             ForwardedHeaders = GetEnabledFlags(forwardedOptions.Value.ForwardedHeaders),
             AllowedHosts = forwardedOptions.Value.AllowedHosts.ToList(),
-            KnownNetworks = forwardedOptions.Value.KnownNetworks
-                            .Select(n => n.Prefix + "/" + n.PrefixLength)
+            KnownNetworks = forwardedOptions.Value.KnownIPNetworks
+                            .Select(n => n.ToString())
                             .ToList(),
             KnownProxies = forwardedOptions.Value.KnownProxies
                             .Select(p => p.ToString()).ToList(),

@@ -103,9 +103,6 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 
-// Map BFF endpoints
-app.MapBffManagementEndpoints();
-
 // Important, you need to update the URL to match your own remote API endpoint, the secure.nu domain is not always available
 app.MapRemoteBffApiEndpoint("/api/remote", new Uri("https://www.secure.nu/tokenapi/gettime"))
     .WithAccessToken(RequiredTokenType.User);
